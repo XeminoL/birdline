@@ -72,8 +72,9 @@ async function turn(cdp) {
 
 async function main() {
   const name = process.argv[2] ?? 'match132';
-  const entry = JSON.parse(readFileSync(new URL('../field/clips.json', import.meta.url), 'utf8')).find((c) => c.clip === name);
-  const video = join(ROOT, 'field', 'cache', name, 'video.mp4');
+  const sample = name === 'sample';
+  const entry = sample ? JSON.parse(readFileSync(new URL('../field/sample.json', import.meta.url), 'utf8')) : JSON.parse(readFileSync(new URL('../field/clips.json', import.meta.url), 'utf8')).find((c) => c.clip === name);
+  const video = sample ? join(ROOT, 'site', 'sample', 'rally.mp4') : join(ROOT, 'field', 'cache', name, 'video.mp4');
   if (!existsSync(video)) throw new Error(`run python field/prepare.py ${name} first`);
   const server = spawn(process.execPath, [join(ROOT, 'start.mjs')], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
   const profile = mkdtempSync(join(tmpdir(), 'birdline-edge-'));
@@ -85,9 +86,12 @@ async function main() {
     await cdp.send('DOM.enable');
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
     await pause(1500);
-    const { root } = await cdp.send('DOM.getDocument');
-    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#file' });
-    await cdp.send('DOM.setFileInputFiles', { nodeId, files: [video] });
+    if (sample) await cdp.evaluate(`document.getElementById('sample').click()`);
+    else {
+      const { root } = await cdp.send('DOM.getDocument');
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#file' });
+      await cdp.send('DOM.setFileInputFiles', { nodeId, files: [video] });
+    }
     for (let i = 0; i < 50 && (await cdp.evaluate('document.body.dataset.step')) !== 'corners'; i++) await pause(200);
     const box = await cdp.evaluate(`(() => { const c = document.getElementById('taps'); c.scrollIntoView(); const r = c.getBoundingClientRect(); return [r.left, r.top, r.width / c.width, r.height / c.height]; })()`);
     for (const [u, v] of entry.corners) {

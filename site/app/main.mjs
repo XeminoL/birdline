@@ -8,6 +8,7 @@ const CORNER_NAMES = ['far left', 'far right', 'near right', 'near left'];
 const WORK_NOISE = 1.5;
 const STILL_AT = 0.2;
 const KMH = 3.6;
+const SAMPLE = 'sample/rally.mp4';
 
 const $ = (id) => document.getElementById(id);
 const state = { corners: [], camera: null, game: 'singles', file: null };
@@ -195,6 +196,16 @@ async function run() {
   worker.postMessage({ frames: scanned.frames.map((f) => ({ ...f, camera: workCamera })), noise: WORK_NOISE, width: scanned.width, game: state.game });
 }
 
+async function loadSample() {
+  say('drop-hint', 'Loading the sample rally.');
+  try {
+    const blob = await (await fetch(SAMPLE)).blob();
+    loadFile(new File([blob], 'rally.mp4', { type: 'video/mp4' }));
+  } catch {
+    say('drop-hint', 'The sample did not load. Check the connection and try again.');
+  }
+}
+
 function wire() {
   $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
   const drop = $('drop');
@@ -203,6 +214,7 @@ function wire() {
     e.preventDefault();
     loadFile(e.dataTransfer.files[0]);
   });
+  $('sample').addEventListener('click', loadSample);
   $('taps').addEventListener('click', onTap);
   $('redo').addEventListener('click', resetCorners);
   $('go').addEventListener('click', run);
