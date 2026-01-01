@@ -1,0 +1,22 @@
+[
+  {"clip": "match120", "frame": 244, "corners": [[552, 455], [1388, 455], [1655, 990], [296, 990]]},
+  {"clip": "match129", "frame": 239, "corners": [[603, 608], [1316, 608], [1523, 1025], [393, 1025]]},
+  {"clip": "match132", "frame": 245, "corners": [[606, 590], [1305, 590], [1497, 1017], [420, 1017]]},
+  {"clip": "match138", "frame": 240, "corners": [[612, 405], [1305, 405], [1655, 983], [275, 983]]},
+  {"clip": "match151", "frame": 244, "corners": [[642, 462], [1287, 462], [1418, 995], [500, 995]]},
+  {"clip": "match178", "frame": 245, "corners": [[645, 455], [1284, 455], [1406, 1025], [518, 1025]]},
+  {"clip": "match184", "frame": 240, "corners": [[683, 387], [1253, 387], [1515, 993], [465, 993]]},
+  {"clip": "match209", "frame": 245, "corners": [[605, 435], [1313, 435], [1460, 1017], [465, 1017]]},
+  {"clip": "match21", "frame": 245, "corners": [[642, 442], [1242, 442], [1402, 1000], [495, 1000]]},
+  {"clip": "match225", "frame": 244, "corners": [[675, 385], [1278, 385], [1492, 975], [502, 975]], "skip": "right corners were read on the singles line; overlay checked by eye"},
+  {"clip": "match240", "frame": 235, "corners": [[600, 453], [1342, 453], [1595, 1000], [337, 1000]], "skip": "right corners were read on the singles line; overlay checked by eye"},
+  {"clip": "match269", "frame": 244, "corners": [[588, 500], [1357, 500], [1560, 1002], [375, 1002]]},
+  {"clip": "match308", "frame": 234, "corners": [[518, 480], [1388, 480], [1646, 993], [263, 993]]},
+  {"clip": "match316", "frame": 245, "corners": [[653, 387], [1346, 387], [1560, 990], [450, 990]]},
+  {"clip": "match319", "frame": 206, "corners": [[620, 380], [1295, 380], [1485, 1002], [440, 1002]]},
+  {"clip": "match328", "frame": 239, "corners": [[605, 525], [1328, 525], [1613, 1013], [390, 1013]], "skip": "right corners were read on the singles line; overlay checked by eye"},
+  {"clip": "match339", "frame": 234, "corners": [[638, 460], [1268, 460], [1586, 990], [323, 990]]},
+  {"clip": "match349", "frame": 245, "corners": [[570, 402], [1320, 402], [1563, 1002], [360, 1002]]},
+  {"clip": "match35", "frame": 240, "corners": [[615, 428], [1305, 428], [1655, 980], [275, 980]]},
+  {"clip": "match365", "frame": 230, "corners": [[626, 477], [1346, 477], [1500, 998], [440, 998]]}
+]

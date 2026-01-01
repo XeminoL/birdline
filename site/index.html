@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birdline: in or out, from one phone video</title>
+<meta name="description" content="Film a badminton rally on your phone, tap the court corners, and Birdline works out where the shuttle landed and whether it was in.">
+<meta property="og:title" content="Birdline">
+<meta property="og:description" content="In or out, from one phone video of a badminton rally.">
+<meta property="og:image" content="card.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="birdline.css">
+</head>
+<body data-step="drop">
+<header>
+  <h1>Birdline</h1>
+  <p>Film the rally from behind the back line, tap the four court corners, and get the call on the last shot.</p>
+</header>
+<main>
+  <section id="drop" class="step step-drop">
+    <label class="dropzone">
+      <input id="file" type="file" accept="video/*">
+      <span>Choose a video, or drop one here</span>
+    </label>
+    <p id="drop-hint" class="hint">The video stays on this device. Nothing is uploaded.</p>
+  </section>
+
+  <section class="step step-corners">
+    <p id="tap-hint" class="hint"></p>
+    <canvas id="taps" aria-label="Still frame from the video for marking the court corners"></canvas>
+    <div class="controls">
+      <fieldset>
+        <legend>Lines</legend>
+        <label><input type="radio" name="game" value="singles" checked> Singles</label>
+        <label><input type="radio" name="game" value="doubles"> Doubles</label>
+      </fieldset>
+      <button id="redo" type="button" class="quiet">Start the corners again</button>
+      <button id="go" type="button" disabled>Make the call</button>
+    </div>
+  </section>
+
+  <section class="step step-working">
+    <p id="working-hint" class="hint">Watching the video for the shuttle.</p>
+    <progress id="progress" max="1" value="0"></progress>
+  </section>
+
+  <section class="step step-result">
+    <div class="call">
+      <p id="verdict" data-word="none"></p>
+      <p id="verdict-line"></p>
+    </div>
+    <div class="views">
+      <figure class="court-figure">
+        <canvas id="court" width="900" height="640" aria-label="The court in 3D with the shuttle's flight. Drag to turn it."></canvas>
+        <figcaption>Drag to turn the court. Solid line: what the camera saw. Dashed: worked out. Ring: where it could have landed.</figcaption>
+      </figure>
+    </div>
+    <ul id="facts"></ul>
+  </section>
+
+  <figure class="replay">
+    <div class="stack"><video id="video" playsinline muted></video><canvas id="trail"></canvas></div>
+    <figcaption>Your video with the shuttle's path.</figcaption>
+  </figure>
+  <button id="again" type="button" class="quiet step-again">Try another video</button>
+</main>
+<footer>
+  <p>Runs in your browser. <a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="app/main.mjs"></script>
+</body>
+</html>
