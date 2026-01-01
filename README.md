@@ -8,7 +8,7 @@ A shuttle slows down hard in the air, so it never flies in a neat arc. Birdline 
 
 ![Side view of a rally: the phone sees most of the flight and the last part is worked out](gallery/side.svg)
 
-It all runs in your browser, and the video stays on your computer. To run it yourself you only need Node:
+Try it at https://xeminol.github.io/birdline/. It all runs in your browser, and the video stays on your computer. To run it yourself you only need Node:
 
 ```
 npm start
